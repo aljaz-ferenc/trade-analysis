@@ -1,33 +1,15 @@
-import { eq } from "drizzle-orm";
 import type { FastifyPluginAsync } from "fastify";
-import { getDb } from "../db/client";
-import { trades } from "../db/schema";
+import { queue } from "../background/queue";
+import type { AnalysisJobData } from "../background/queue/types";
 
 const analysisRoute: FastifyPluginAsync = async (fastify) => {
-	fastify.post<{ Body: { userId: string } }>(
+	fastify.post<{ Body: AnalysisJobData }>(
 		"/analysis",
-		async (req, reply) => {
-			const { db, cleanup } = await getDb();
-			const { userId } = req.body;
+		async (request, reply) => {
+			const { userId } = request.body;
+			queue.add("analysis", { userId });
 
-			try {
-				const result = await db
-					.select()
-					.from(trades)
-					.where(eq(trades.userId, userId));
-				console.log(
-					"Starting analysis for user:",
-					userId,
-					"Found trades:",
-					result.length,
-				);
-
-				return { status: "queued", tradesCount: result.length };
-			} catch (err) {
-				console.log(err);
-			} finally {
-				await cleanup();
-			}
+			return reply.status(200).send({ status: "queued" });
 		},
 	);
 };
