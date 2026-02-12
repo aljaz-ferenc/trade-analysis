@@ -14,6 +14,7 @@ import { calculateStatsFromPositions } from "../utils/calculateStatsFromPosition
 import { convertToPosition } from "../utils/convertToPosition";
 import { generateTechnicalAnalysis } from "../agents/technicalAgent";
 import { generateBehavioralAnalysis } from "../agents/behavioralAgent";
+import { generatePerformanceReview } from "../agents/performanceReviewAgent";
 
 const technicalAnalysisNode: GraphNode<AnalysisGraphState> = async (
 	state: AnalysisGraphState,
@@ -61,10 +62,15 @@ const summarizationNode: GraphNode<AnalysisGraphState> = async (
 	state: AnalysisGraphState,
 ) => {
 	console.log("SUMMARIZATION_NODE");
-	console.log("Technical Analysis:", state.technicalAnalysis);
-	console.log("Behavioral Analysis:", state.behavioralAnalysis);
-
+	// console.log("Technical Analysis:", state.technicalAnalysis);
+	// console.log("Behavioral Analysis:", state.behavioralAnalysis);
+	if (state.technicalAnalysis && state.behavioralAnalysis) {
+		const performanceReview = await generatePerformanceReview(state.technicalAnalysis, state.behavioralAnalysis);
+		state.performanceReview = performanceReview;
+		console.log("Performance Review:", state.performanceReview);
+	}
 	return state;
+
 };
 
 export const analysisGraph = new StateGraph(analysisGraphStateSchema)
@@ -94,6 +100,7 @@ export async function runAnalysisGraph(userId: string) {
 	const initialState: AnalysisGraphState = {
 		technicalAnalysis: null,
 		behavioralAnalysis: null,
+		performanceReview: null,
 		positions,
 		userId: userId,
 		error: null,
