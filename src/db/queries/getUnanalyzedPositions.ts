@@ -15,7 +15,8 @@ export async function getUnanalyzedPositions(userId: string) {
 					isNull(trades.analyzedAt),
 					not(eq(trades.outcome, "open")),
 				),
-			);
+			)
+			.limit(5);
 		return result;
 	} catch (err) {
 		console.log(err);

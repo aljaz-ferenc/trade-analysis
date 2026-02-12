@@ -2,7 +2,27 @@ import { Worker } from "bullmq";
 import IORedis from "ioredis";
 import { analysisJob } from "../jobs/analysisJob";
 import type { AnalysisJobData } from "../queue/types";
+import { updateAnalysisRun } from "../../db/queries/updateAnalysisRun";
 
 export const connection = new IORedis({ maxRetriesPerRequest: null });
 
-new Worker<AnalysisJobData>("analysis", analysisJob, { connection });
+const worker = new Worker<AnalysisJobData>("analysis", analysisJob, {
+	connection,
+});
+
+worker.on("completed", async (job) => {
+	await updateAnalysisRun(job.data.analysisRun.id, {
+		status: "completed",
+		errorMessage: null,
+		completedAt: new Date(),
+	});
+});
+
+worker.on("failed", async (job, err) => {
+	if (!job) return;
+	await updateAnalysisRun(job.data.analysisRun.id, {
+		status: "failed",
+		errorMessage: err.message,
+		completedAt: new Date(),
+	});
+});
