@@ -55,26 +55,26 @@ function calculateTradePL(position: DBPosition): number {
 	}
 }
 
-function calculateMaxDrawdown(pls: number[]): number {
-	let running = 0;
-	let peak = 0;
-	let maxDD = 0;
+// function calculateMaxDrawdown(pls: number[]): number {
+// 	let running = 0;
+// 	let peak = 0;
+// 	let maxDD = 0;
 
-	for (const pl of pls) {
-		running += pl;
+// 	for (const pl of pls) {
+// 		running += pl;
 
-		if (running > peak) {
-			peak = running;
-		}
+// 		if (running > peak) {
+// 			peak = running;
+// 		}
 
-		const drawdown = peak - running;
-		if (drawdown > maxDD) {
-			maxDD = drawdown;
-		}
-	}
+// 		const drawdown = peak - running;
+// 		if (drawdown > maxDD) {
+// 			maxDD = drawdown;
+// 		}
+// 	}
 
-	return maxDD;
-}
+// 	return maxDD;
+// }
 
 function sum(numbers: number[]) {
 	return numbers.reduce((a, b) => a + b, 0);

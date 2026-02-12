@@ -1,5 +1,6 @@
 import z from "zod";
 import { technicalAnalysisResultSchema } from "./TechnicalAgentInput";
+import { behavioralAnalysisResultSchema } from "./BehavioralAgentInput";
 
 export const DBPositionSchema = z.object({
 	id: z.string(),
@@ -23,6 +24,7 @@ export const DBPositionSchema = z.object({
 
 export const analysisGraphStateSchema = z.object({
 	technicalAnalysis: technicalAnalysisResultSchema.nullable(),
+	behavioralAnalysis: behavioralAnalysisResultSchema.nullable(),
 	positions: DBPositionSchema.array(),
 	userId: z.string(),
 	error: z.string().nullable(),

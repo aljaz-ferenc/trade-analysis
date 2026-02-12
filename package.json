@@ -21,6 +21,7 @@
     "@fastify/autoload": "^6.0.0",
     "@fastify/sensible": "^6.0.0",
     "@langchain/core": "^1.1.22",
+    "@langchain/google-genai": "^2.1.17",
     "@langchain/groq": "^1.1.0",
     "@langchain/langgraph": "^1.1.4",
     "@langchain/openai": "^1.2.7",

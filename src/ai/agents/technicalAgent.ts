@@ -8,7 +8,6 @@ import { createAgent } from "langchain";
 import "dotenv/config";
 import dotenv from "dotenv";
 import { ChatGroq } from "@langchain/groq";
-import z from "zod";
 
 dotenv.config();
 
@@ -50,11 +49,6 @@ const llm = new ChatGroq({
 	apiKey: process.env.GROQ_API_KEY,
 });
 
-export const tempTechnicalAnalysisResultSchema = z.object({
-	summary: z.string(),
-	issues: z.array(z.string()),
-	suggestions: z.array(z.string()),
-});
 const technicalAgent = createAgent({
 	model: llm,
 	systemPrompt: new SystemMessage(systemPrompt),
@@ -76,8 +70,5 @@ export async function generateTechnicalAnalysis(
 			},
 		],
 	});
-	console.log(result.structuredResponse.issues);
-	console.log(result.structuredResponse.strengths);
-	console.log(result.structuredResponse.summary);
 	return result.structuredResponse;
 }

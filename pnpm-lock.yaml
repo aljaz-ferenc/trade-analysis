@@ -17,6 +17,9 @@ importers:
       '@langchain/core':
         specifier: ^1.1.22
         version: 1.1.22(openai@6.21.0(zod@4.3.6))
+      '@langchain/google-genai':
+        specifier: ^2.1.17
+        version: 2.1.17(@langchain/core@1.1.22(openai@6.21.0(zod@4.3.6)))
       '@langchain/groq':
         specifier: ^1.1.0
         version: 1.1.0(@langchain/core@1.1.22(openai@6.21.0(zod@4.3.6)))
@@ -176,6 +179,10 @@ packages:
   '@fastify/sensible@6.0.4':
     resolution: {integrity: sha512-1vxcCUlPMew6WroK8fq+LVOwbsLtX+lmuRuqpcp6eYqu6vmkLwbKTdBWAZwbeaSgCfW4tzUpTIHLLvTiQQ1BwQ==}
 
+  '@google/generative-ai@0.24.1':
+    resolution: {integrity: sha512-MqO+MLfM6kjxcKoy0p1wRzG3b4ZZXtPI+z2IE26UogS2Cm/XHO+7gGRBh6gcJsOiIVoH93UwKvW4HdgiOZCy9Q==}
+    engines: {node: '>=18.0.0'}
+
   '@ioredis/commands@1.5.0':
     resolution: {integrity: sha512-eUgLqrMf8nJkZxT24JvVRrQya1vZkQh8BBeYNwGDqa5I0VUi8ACx7uFvAaLxintokpTenkK6DASvo/bvNbBGow==}
 
@@ -203,6 +210,12 @@ packages:
   '@langchain/core@1.1.22':
     resolution: {integrity: sha512-DxXoI8JEg/ocFnC2M5hWK9Fi6VQDjVNZuR5Dpx8LSFmrsI0dp+WfD78g8PSCZwndpVWl0bkYD9Fz+OdHTrwX7A==}
     engines: {node: '>=20'}
+
+  '@langchain/google-genai@2.1.17':
+    resolution: {integrity: sha512-qUiOJq1f6eNd0rpgwg1af9xIRrm5A5oL7q0JPH7Uucy920ddGz+JDlt6PoCeKSleObO3k1x7SMWFZ7IJF9CLXQ==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@langchain/core': ^1.1.21
 
   '@langchain/groq@1.1.0':
     resolution: {integrity: sha512-OppT1BzyoAhmY9cX2isxZ0L9pYjNNrva0IiyQRavLZ006J4SNkv/DfrOt/ZlqhvNUmb/bQfrV4AzfOVjMXUa+A==}
@@ -1515,6 +1528,8 @@ snapshots:
       type-is: 2.0.1
       vary: 1.1.2
 
+  '@google/generative-ai@0.24.1': {}
+
   '@ioredis/commands@1.5.0': {}
 
   '@isaacs/cliui@8.0.2':
@@ -1559,6 +1574,12 @@ snapshots:
       - '@opentelemetry/exporter-trace-otlp-proto'
       - '@opentelemetry/sdk-trace-base'
       - openai
+
+  '@langchain/google-genai@2.1.17(@langchain/core@1.1.22(openai@6.21.0(zod@4.3.6)))':
+    dependencies:
+      '@google/generative-ai': 0.24.1
+      '@langchain/core': 1.1.22(openai@6.21.0(zod@4.3.6))
+      uuid: 11.1.0
 
   '@langchain/groq@1.1.0(@langchain/core@1.1.22(openai@6.21.0(zod@4.3.6)))':
     dependencies:
