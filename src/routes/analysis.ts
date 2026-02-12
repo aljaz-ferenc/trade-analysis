@@ -1,9 +1,9 @@
 import type { FastifyPluginAsync } from "fastify";
 import { queue } from "../background/queue";
 import type { AnalysisJobData } from "../background/queue/types";
-import { createAnalysisRun } from "../db/queries/createAnalysisRun";
+import { createAnalysisRun } from "../db/neon/queries/createAnalysisRun";
 import type { InferInsertModel } from "drizzle-orm";
-import type { analysisRuns } from "../db/schema";
+import type { analysisRuns } from "../db/neon/schema";
 
 const analysisRoute: FastifyPluginAsync = async (fastify) => {
 	fastify.post<{ Body: AnalysisJobData }>(

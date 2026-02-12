@@ -130,6 +130,6 @@ export const technicalAnalysisResultSchema = z.object({
 export type TechnicalAgentState = z.infer<typeof technicalAgentStateSchema>;
 export type Position = z.infer<typeof positionSchema>;
 export type Stats = z.infer<typeof statsSchema>;
-export type TechincalAnalysisResult = z.infer<
+export type TechnicalAnalysisResult = z.infer<
 	typeof technicalAnalysisResultSchema
 >;

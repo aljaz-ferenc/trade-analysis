@@ -2,7 +2,7 @@ import { Worker } from "bullmq";
 import IORedis from "ioredis";
 import { analysisJob } from "../jobs/analysisJob";
 import type { AnalysisJobData } from "../queue/types";
-import { updateAnalysisRun } from "../../db/queries/updateAnalysisRun";
+import { updateAnalysisRun } from "../../db/neon/queries/updateAnalysisRun";
 
 export const connection = new IORedis({ maxRetriesPerRequest: null });
 

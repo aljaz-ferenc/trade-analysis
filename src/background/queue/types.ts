@@ -1,5 +1,5 @@
 import type { InferSelectModel } from "drizzle-orm";
-import type { analysisRuns } from "../../db/schema";
+import type { analysisRuns } from "../../db/neon/schema";
 
 export type AnalysisJobData = {
 	userId: string;

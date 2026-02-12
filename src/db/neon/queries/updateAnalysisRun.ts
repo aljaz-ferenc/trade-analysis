@@ -1,5 +1,5 @@
 import { eq } from "drizzle-orm";
-import type { AnalysisRun } from "../../ai/types/AnalysisRun";
+import type { AnalysisRun } from "../../../ai/types/AnalysisRun";
 import { getDb } from "../client";
 import { analysisRuns } from "../schema";
 

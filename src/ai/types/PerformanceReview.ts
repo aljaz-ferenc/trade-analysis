@@ -38,7 +38,7 @@ export const performanceStrengthSchema = z.object({
     ),
 });
 
-export const performanceReviewSchema = z.object({
+export const performanceReviewResultSchema = z.object({
   executiveSummary: z
     .string()
     .describe(
@@ -84,3 +84,5 @@ export const performanceReviewSchema = z.object({
       "Overall risk exposure level considering drawdowns, consistency, and behavioral discipline."
     ),
 });
+
+export type PerformanceReviewResult = z.infer<typeof performanceReviewResultSchema>;

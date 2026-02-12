@@ -1,8 +1,8 @@
 import { ChatGroq } from "@langchain/groq";
 import { createAgent, SystemMessage } from "langchain";
-import { performanceReviewSchema } from "../types/PerformanceReview";
-import { TechincalAnalysisResult } from "../types/TechnicalAgentInput";
-import { BehavioralAnalysisResult } from "../types/BehavioralAgentInput";
+import { performanceReviewResultSchema } from "../types/PerformanceReview";
+import type { TechnicalAnalysisResult } from "../types/TechnicalAgentInput";
+import type { BehavioralAnalysisResult } from "../types/BehavioralAgentInput";
 
 const llm = new ChatGroq({
 	model: "llama-3.3-70b-versatile",
@@ -70,15 +70,18 @@ Inputs:
 - stats: {...} (Stats)
 
 Your task: Generate a complete **Performance Review** JSON object combining these inputs.
-`
+`;
 
 const performanceReviewAgent = createAgent({
 	model: llm,
 	systemPrompt: new SystemMessage(systemPrompt),
-	responseFormat: performanceReviewSchema,
+	responseFormat: performanceReviewResultSchema,
 });
 
-export async function generatePerformanceReview(technicalAnalysis: TechincalAnalysisResult, behavioralAnalysis: BehavioralAnalysisResult) {
+export async function generatePerformanceReview(
+	technicalAnalysis: TechnicalAnalysisResult,
+	behavioralAnalysis: BehavioralAnalysisResult,
+) {
 	const result = await performanceReviewAgent.invoke({
 		messages: [
 			{

@@ -9,12 +9,13 @@ import {
 	type AnalysisGraphState,
 	analysisGraphStateSchema,
 } from "../types/AnalysisGraphState";
-import { getUnanalyzedPositions } from "../../db/queries/getUnanalyzedPositions";
+import { getUnanalyzedPositions } from "../../db/neon/queries/getUnanalyzedPositions";
 import { calculateStatsFromPositions } from "../utils/calculateStatsFromPositions";
 import { convertToPosition } from "../utils/convertToPosition";
 import { generateTechnicalAnalysis } from "../agents/technicalAgent";
 import { generateBehavioralAnalysis } from "../agents/behavioralAgent";
 import { generatePerformanceReview } from "../agents/performanceReviewAgent";
+import { insertPerformanceReview } from "../../db/mongo/queries";
 
 const technicalAnalysisNode: GraphNode<AnalysisGraphState> = async (
 	state: AnalysisGraphState,
@@ -62,26 +63,30 @@ const summarizationNode: GraphNode<AnalysisGraphState> = async (
 	state: AnalysisGraphState,
 ) => {
 	console.log("SUMMARIZATION_NODE");
-	// console.log("Technical Analysis:", state.technicalAnalysis);
-	// console.log("Behavioral Analysis:", state.behavioralAnalysis);
+
 	if (state.technicalAnalysis && state.behavioralAnalysis) {
-		const performanceReview = await generatePerformanceReview(state.technicalAnalysis, state.behavioralAnalysis);
-		state.performanceReview = performanceReview;
-		console.log("Performance Review:", state.performanceReview);
+		state.performanceReview = await generatePerformanceReview(
+			state.technicalAnalysis,
+			state.behavioralAnalysis,
+		);
+
+		const { performanceReview, technicalAnalysis, behavioralAnalysis } = state;
+
+		await insertPerformanceReview(state.userId, {
+			performanceReview,
+			technicalAnalysis,
+			behavioralAnalysis,
+		});
 	}
 	return state;
-
 };
 
 export const analysisGraph = new StateGraph(analysisGraphStateSchema)
 	.addNode("technicalAnalysisNode", technicalAnalysisNode)
 	.addNode("behavioralAnalysisNode", behavioralAnalysisNode)
 	.addNode("summarizationNode", summarizationNode)
-	// Fan-out: START triggers both nodes (they run in parallel)
 	.addEdge(START, "technicalAnalysisNode")
 	.addEdge(START, "behavioralAnalysisNode")
-	// Fan-in: Both nodes feed into summarization
-	// The graph waits for BOTH to complete before running summarization
 	.addEdge(
 		["technicalAnalysisNode", "behavioralAnalysisNode"],
 		"summarizationNode",
