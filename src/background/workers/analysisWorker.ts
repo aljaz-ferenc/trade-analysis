@@ -1,8 +1,8 @@
 import { Worker } from "bullmq";
 import IORedis from "ioredis";
+import { updateAnalysisRun } from "../../db/neon/queries/updateAnalysisRun";
 import { analysisJob } from "../jobs/analysisJob";
 import type { AnalysisJobData } from "../queue/types";
-import { updateAnalysisRun } from "../../db/neon/queries/updateAnalysisRun";
 
 export const connection = new IORedis({ maxRetriesPerRequest: null });
 
@@ -11,6 +11,7 @@ const worker = new Worker<AnalysisJobData>("analysis", analysisJob, {
 });
 
 worker.on("completed", async (job) => {
+
 	await updateAnalysisRun(job.data.analysisRun.id, {
 		status: "completed",
 		errorMessage: null,

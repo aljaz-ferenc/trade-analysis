@@ -12,7 +12,6 @@ export async function getDb() {
 
   const db = drizzle(pool, { schema: { ...schema, ...relations } });
 
-  // Return with cleanup method
   return {
     db,
     cleanup: async () => {

@@ -5,17 +5,17 @@ import {
 	START,
 	StateGraph,
 } from "@langchain/langgraph";
+import { insertPerformanceReview } from "../../db/mongo/queries";
+import { getUnanalyzedPositions } from "../../db/neon/queries/getUnanalyzedPositions";
+import { generateBehavioralAnalysis } from "../agents/behavioralAgent";
+import { generatePerformanceReview } from "../agents/performanceReviewAgent";
+import { generateTechnicalAnalysis } from "../agents/technicalAgent";
 import {
 	type AnalysisGraphState,
 	analysisGraphStateSchema,
 } from "../types/AnalysisGraphState";
-import { getUnanalyzedPositions } from "../../db/neon/queries/getUnanalyzedPositions";
 import { calculateStatsFromPositions } from "../utils/calculateStatsFromPositions";
 import { convertToPosition } from "../utils/convertToPosition";
-import { generateTechnicalAnalysis } from "../agents/technicalAgent";
-import { generateBehavioralAnalysis } from "../agents/behavioralAgent";
-import { generatePerformanceReview } from "../agents/performanceReviewAgent";
-import { insertPerformanceReview } from "../../db/mongo/queries";
 
 const technicalAnalysisNode: GraphNode<AnalysisGraphState> = async (
 	state: AnalysisGraphState,
@@ -94,13 +94,8 @@ export const analysisGraph = new StateGraph(analysisGraphStateSchema)
 	.addEdge("summarizationNode", END)
 	.compile();
 
-export async function runAnalysisGraph(userId: string) {
+export async function runAnalysisGraph(userId: string): Promise<AnalysisGraphState> {
 	const positions = await getUnanalyzedPositions(userId);
-	if (!positions) {
-		return {
-			error: "Error fetching positions",
-		};
-	}
 
 	const initialState: AnalysisGraphState = {
 		technicalAnalysis: null,
