@@ -1,6 +1,8 @@
+import { env } from "../../config/env";
+
 const { MongoClient } = require("mongodb");
 
-const MONGODB_URI = process.env.MONGODB_URI;
+const MONGODB_URI = env.MONGODB_URI;
 
 if (!MONGODB_URI) {
 	throw new Error("MONGO_URI is not set");

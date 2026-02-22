@@ -1,13 +1,14 @@
 import { SystemMessage } from "@langchain/core/messages";
+import { ChatGroq } from "@langchain/groq";
+import dotenv from "dotenv";
+import "dotenv/config";
+import { createAgent } from "langchain";
+import { env } from "../../config/env";
 import {
-	technicalAnalysisResultSchema,
 	type Position,
 	type Stats,
+	technicalAnalysisResultSchema,
 } from "../types/TechnicalAgentInput";
-import { createAgent } from "langchain";
-import "dotenv/config";
-import dotenv from "dotenv";
-import { ChatGroq } from "@langchain/groq";
 
 dotenv.config();
 
@@ -46,7 +47,7 @@ Instructions:
 
 const llm = new ChatGroq({
 	model: "llama-3.3-70b-versatile",
-	apiKey: process.env.GROQ_API_KEY,
+	apiKey: env.GROQ_API_KEY,
 });
 
 const technicalAgent = createAgent({

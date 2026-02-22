@@ -1,6 +1,7 @@
-import { createAgent, SystemMessage } from "langchain";
-import dotenv from "dotenv";
 import { ChatGoogleGenerativeAI } from "@langchain/google-genai";
+import dotenv from "dotenv";
+import { createAgent, SystemMessage } from "langchain";
+import { env } from "../../config/env";
 import { behavioralAnalysisResultSchema } from "../types/BehavioralAgentInput";
 
 dotenv.config();
@@ -31,7 +32,7 @@ STYLE: Speak in second person, addressing the user directly. Be actionable, conc
 
 const llm = new ChatGoogleGenerativeAI({
 	model: "gemini-2.5-flash",
-	apiKey: process.env.GOOGLE_API_KEY,
+	apiKey: env.GOOGLE_API_KEY,
 });
 
 const behavoiralAgent = createAgent({

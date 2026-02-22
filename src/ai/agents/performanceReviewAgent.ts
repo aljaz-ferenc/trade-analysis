@@ -1,12 +1,13 @@
 import { ChatGroq } from "@langchain/groq";
 import { createAgent, SystemMessage } from "langchain";
+import { env } from "../../config/env";
+import type { BehavioralAnalysisResult } from "../types/BehavioralAgentInput";
 import { performanceReviewResultSchema } from "../types/PerformanceReview";
 import type { TechnicalAnalysisResult } from "../types/TechnicalAgentInput";
-import type { BehavioralAnalysisResult } from "../types/BehavioralAgentInput";
 
 const llm = new ChatGroq({
-	model: "llama-3.3-70b-versatile",
-	apiKey: process.env.GROQ_API_KEY,
+   model: "llama-3.3-70b-versatile",
+   apiKey: env.GROQ_API_KEY,
 });
 
 const systemPrompt = `
@@ -73,23 +74,23 @@ Your task: Generate a complete **Performance Review** JSON object combining thes
 `;
 
 const performanceReviewAgent = createAgent({
-	model: llm,
-	systemPrompt: new SystemMessage(systemPrompt),
-	responseFormat: performanceReviewResultSchema,
+   model: llm,
+   systemPrompt: new SystemMessage(systemPrompt),
+   responseFormat: performanceReviewResultSchema,
 });
 
 export async function generatePerformanceReview(
-	technicalAnalysis: TechnicalAnalysisResult,
-	behavioralAnalysis: BehavioralAnalysisResult,
+   technicalAnalysis: TechnicalAnalysisResult,
+   behavioralAnalysis: BehavioralAnalysisResult,
 ) {
-	const result = await performanceReviewAgent.invoke({
-		messages: [
-			{
-				role: "user",
-				content: `TECHNICAL ANALYSIS: ${JSON.stringify(technicalAnalysis)}\n\n
+   const result = await performanceReviewAgent.invoke({
+      messages: [
+         {
+            role: "user",
+            content: `TECHNICAL ANALYSIS: ${JSON.stringify(technicalAnalysis)}\n\n
                 BEHAVIORAL ANALYSIS: ${JSON.stringify(behavioralAnalysis)}`,
-			},
-		],
-	});
-	return result.structuredResponse;
+         },
+      ],
+   });
+   return result.structuredResponse;
 }
