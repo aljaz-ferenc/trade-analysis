@@ -16,7 +16,7 @@ export async function getUnanalyzedPositions(userId: string) {
 					not(eq(trades.outcome, "open")),
 				),
 			)
-			.limit(5);
+			.limit(10);
 		return result;
 	} catch (err) {
 		console.log(err)

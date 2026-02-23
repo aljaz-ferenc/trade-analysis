@@ -58,7 +58,7 @@ function calculateTradePL(position: DBPosition): number {
 // function calculateMaxDrawdown(pls: number[]): number {
 // 	let running = 0;
 // 	let peak = 0;
-let maxDD = 0;
+// let maxDD = 0;
 
 // 	for (const pl of pls) {
 // 		running += pl;
